@@ -1,0 +1,1477 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Feliz Aniversario & Cumpleaños ❤️</title>
+  <meta name="description" content="Una página especial dedicada a mi amor en nuestro aniversario y su cumpleaños" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Lato:wght@300;400&display=swap" rel="stylesheet" />
+  <style>
+    /* ============================================================
+       ✏️  PANEL DE EDICIÓN RÁPIDA — Variables CSS
+       Cambia estos valores para personalizar TODO en la página
+    ============================================================ */
+    :root {
+      /* --- Colores principales --- */
+      --color-bg:        #fff8f8;          /* Fondo de página            */
+      --color-primary:   #d4616e;          /* Rosa principal             */
+      --color-secondary: #c49a3c;          /* Dorado                     */
+      --color-accent:    #f9c6cd;          /* Rosa claro acento          */
+      --color-soft:      #fde8ec;          /* Rosa muy suave             */
+      --color-white:     #ffffff;
+      --color-text:      #4a2c2c;          /* Texto oscuro romántico     */
+      --color-text-light:#7a5c5c;          /* Texto secundario           */
+
+      /* --- Tipografías --- */
+      --font-title:      'Great Vibes', cursive;         /* Títulos cursivos */
+      --font-heading:    'Cormorant Garamond', serif;    /* Subtítulos       */
+      --font-body:       'Lato', sans-serif;             /* Texto normal     */
+
+      /* --- Tamaños de fuente (encabezados) --- */
+      --fs-hero-title:   clamp(2.8rem, 9vw, 6rem);
+      --fs-section-title:clamp(2rem, 6vw, 3.8rem);
+      --fs-body:         clamp(0.95rem, 2.5vw, 1.15rem);
+
+      /* --- Galería --- */
+      --gallery-columns: 3;               /* Columnas en desktop         */
+      --gallery-gap:     1rem;
+
+      /* --- Botón final --- */
+      --btn-text:        "Siempre juntos ❤️";
+      --btn-bg:          var(--color-primary);
+      --btn-hover-bg:    var(--color-secondary);
+    }
+
+    /* ============================================================
+       RESET & BASE
+    ============================================================ */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background-color: var(--color-bg);
+      color: var(--color-text);
+      font-family: var(--font-body);
+      font-size: var(--fs-body);
+      line-height: 1.8;
+      overflow-x: hidden;
+    }
+
+    /* ============================================================
+       PARTÍCULAS DE CORAZONES (canvas)
+    ============================================================ */
+    #hearts-canvas {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* ============================================================
+       SECCIÓN HERO
+    ============================================================ */
+    .hero {
+      position: relative;
+      min-height: 100svh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 2rem 1.5rem;
+      background: linear-gradient(
+        160deg,
+        #fff0f3 0%,
+        #fde8ec 40%,
+        #fff8ee 100%
+      );
+      overflow: hidden;
+      z-index: 1;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse at 20% 30%, rgba(212,97,110,0.15) 0%, transparent 60%),
+        radial-gradient(ellipse at 80% 70%, rgba(196,154,60,0.12) 0%, transparent 60%);
+      pointer-events: none;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: rgba(255,255,255,0.7);
+      backdrop-filter: blur(10px);
+      border: 1px solid var(--color-accent);
+      border-radius: 50px;
+      padding: 0.4rem 1.2rem;
+      font-family: var(--font-heading);
+      font-size: 0.9rem;
+      color: var(--color-primary);
+      letter-spacing: 0.08em;
+      margin-bottom: 1.5rem;
+      animation: fadeDown 0.8s ease both;
+    }
+
+    .hero-title {
+      font-family: var(--font-title);
+      font-size: var(--fs-hero-title);
+      color: var(--color-primary);
+      line-height: 1.1;
+      text-shadow: 0 2px 20px rgba(212,97,110,0.25);
+      animation: fadeUp 1s ease 0.2s both;
+      /* ✏️ Edita el título aquí o en el HTML */
+    }
+
+    .hero-subtitle {
+      font-family: var(--font-heading);
+      font-size: clamp(1.1rem, 3.5vw, 1.6rem);
+      color: var(--color-secondary);
+      font-style: italic;
+      margin-top: 1rem;
+      animation: fadeUp 1s ease 0.4s both;
+    }
+
+    .hero-divider {
+      width: 80px;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--color-secondary), transparent);
+      margin: 1.5rem auto;
+      animation: fadeUp 1s ease 0.6s both;
+    }
+
+    .hero-date {
+      font-family: var(--font-body);
+      font-size: 0.95rem;
+      color: var(--color-text-light);
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      animation: fadeUp 1s ease 0.8s both;
+    }
+
+    .scroll-hint {
+      position: absolute;
+      bottom: 2rem;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.4rem;
+      color: var(--color-text-light);
+      font-size: 0.75rem;
+      letter-spacing: 0.1em;
+      animation: bounce 2s infinite;
+    }
+
+    .scroll-hint svg { width: 20px; opacity: 0.6; }
+
+    /* ============================================================
+       MENSAJE ROMÁNTICO
+    ============================================================ */
+    .message-section {
+      position: relative;
+      z-index: 1;
+      padding: clamp(4rem, 8vw, 7rem) clamp(1.5rem, 5vw, 3rem);
+      max-width: 860px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .section-label {
+      font-family: var(--font-heading);
+      font-size: 0.85rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--color-secondary);
+      margin-bottom: 0.8rem;
+    }
+
+    .section-title {
+      font-family: var(--font-title);
+      font-size: var(--fs-section-title);
+      color: var(--color-primary);
+      margin-bottom: 1.5rem;
+      line-height: 1.2;
+    }
+
+    .message-card {
+      background: rgba(255,255,255,0.75);
+      backdrop-filter: blur(16px);
+      border: 1px solid rgba(249,198,205,0.5);
+      border-radius: 24px;
+      padding: clamp(2rem, 5vw, 3.5rem);
+      box-shadow:
+        0 4px 30px rgba(212,97,110,0.08),
+        0 1px 1px rgba(255,255,255,0.9) inset;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .message-card::before {
+      content: '\201C';
+      position: absolute;
+      top: -0.5rem;
+      left: 1.5rem;
+      font-family: var(--font-title);
+      font-size: 8rem;
+      color: var(--color-accent);
+      line-height: 1;
+      opacity: 0.5;
+    }
+
+    .message-text {
+      font-family: var(--font-heading);
+      font-size: clamp(1rem, 2.5vw, 1.2rem);
+      font-weight: 300;
+      color: var(--color-text);
+      line-height: 2;
+      position: relative;
+      z-index: 1;
+    }
+
+    .message-text em {
+      color: var(--color-primary);
+      font-style: italic;
+    }
+
+    .message-signature {
+      margin-top: 2rem;
+      font-family: var(--font-title);
+      font-size: 2rem;
+      color: var(--color-secondary);
+    }
+
+    /* ============================================================
+       CONTADOR DE AMOR
+    ============================================================ */
+    .counter-section {
+      position: relative;
+      z-index: 1;
+      background: linear-gradient(135deg, var(--color-primary) 0%, #e07080 50%, var(--color-secondary) 100%);
+      padding: clamp(3rem, 6vw, 5rem) 1.5rem;
+      text-align: center;
+    }
+
+    .counter-section .section-title {
+      color: var(--color-white);
+      margin-bottom: 2.5rem;
+    }
+
+    .counter-grid {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 1.5rem;
+      max-width: 700px;
+      margin: 0 auto;
+    }
+
+    .counter-item {
+      background: rgba(255,255,255,0.15);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255,255,255,0.3);
+      border-radius: 20px;
+      padding: 1.5rem 2rem;
+      min-width: 120px;
+      flex: 1;
+    }
+
+    .counter-number {
+      font-family: var(--font-title);
+      font-size: clamp(2.5rem, 7vw, 4rem);
+      color: var(--color-white);
+      display: block;
+      line-height: 1;
+    }
+
+    .counter-label {
+      font-family: var(--font-body);
+      font-size: 0.8rem;
+      color: rgba(255,255,255,0.85);
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      margin-top: 0.4rem;
+    }
+
+    /* ============================================================
+       GALERÍA
+    ============================================================ */
+    .gallery-section {
+      position: relative;
+      z-index: 1;
+      padding: clamp(4rem, 8vw, 7rem) clamp(1rem, 4vw, 3rem);
+      max-width: 1100px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(var(--gallery-columns), 1fr);
+      gap: var(--gallery-gap);
+      margin-top: 3rem;
+    }
+
+    .gallery-item {
+      position: relative;
+      border-radius: 16px;
+      overflow: hidden;
+      aspect-ratio: 4/5;
+      cursor: pointer;
+      box-shadow: 0 8px 30px rgba(212,97,110,0.15);
+      transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.4s ease;
+    }
+
+    .gallery-item:nth-child(2) { margin-top: 2rem; }
+    .gallery-item:nth-child(5) { margin-top: -2rem; }
+
+    .gallery-item:hover {
+      transform: translateY(-8px) scale(1.02);
+      box-shadow: 0 20px 50px rgba(212,97,110,0.28);
+    }
+
+    .gallery-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+      display: block;
+    }
+
+    .gallery-item:hover img { transform: scale(1.08); }
+
+    .gallery-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(180,60,70,0.7) 0%, transparent 60%);
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      display: flex;
+      align-items: flex-end;
+      padding: 1.2rem;
+    }
+
+    .gallery-item:hover .gallery-overlay { opacity: 1; }
+
+    .gallery-caption {
+      font-family: var(--font-heading);
+      color: white;
+      font-size: 0.95rem;
+      font-style: italic;
+    }
+
+    /* LIGHTBOX */
+    .lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.9);
+      z-index: 1000;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+    }
+
+    .lightbox.active {
+      display: flex;
+      animation: fadeIn 0.3s ease;
+    }
+
+    .lightbox img {
+      max-width: 90vw;
+      max-height: 90vh;
+      border-radius: 12px;
+      object-fit: contain;
+      box-shadow: 0 0 60px rgba(212,97,110,0.4);
+    }
+
+    .lightbox-close {
+      position: absolute;
+      top: 1.5rem;
+      right: 1.5rem;
+      background: rgba(255,255,255,0.15);
+      border: none;
+      border-radius: 50%;
+      width: 44px; height: 44px;
+      color: white;
+      font-size: 1.4rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.2s;
+    }
+
+    .lightbox-close:hover { background: rgba(255,255,255,0.3); }
+
+    /* ============================================================
+       RAZONES PARA AMAR (timeline)
+    ============================================================ */
+    .reasons-section {
+      position: relative;
+      z-index: 1;
+      background: linear-gradient(180deg, var(--color-soft) 0%, var(--color-bg) 100%);
+      padding: clamp(4rem, 8vw, 7rem) clamp(1.5rem, 5vw, 3rem);
+      text-align: center;
+    }
+
+    .reasons-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.5rem;
+      max-width: 950px;
+      margin: 3rem auto 0;
+    }
+
+    .reason-card {
+      background: white;
+      border-radius: 20px;
+      padding: 2rem 1.5rem;
+      box-shadow: 0 4px 20px rgba(212,97,110,0.1);
+      border: 1px solid var(--color-accent);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .reason-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 4px;
+      background: linear-gradient(90deg, var(--color-primary), var(--color-secondary));
+    }
+
+    .reason-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 16px 40px rgba(212,97,110,0.18);
+    }
+
+    .reason-emoji { font-size: 2.5rem; margin-bottom: 1rem; display: block; }
+
+    .reason-title {
+      font-family: var(--font-heading);
+      font-size: 1.25rem;
+      color: var(--color-primary);
+      font-weight: 600;
+      margin-bottom: 0.6rem;
+    }
+
+    .reason-text {
+      color: var(--color-text-light);
+      font-size: 0.95rem;
+      line-height: 1.7;
+    }
+
+    /* ============================================================
+       SECCIÓN FINAL / CTA
+    ============================================================ */
+    .final-section {
+      position: relative;
+      z-index: 1;
+      min-height: 60vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: clamp(4rem, 8vw, 7rem) 1.5rem;
+      background:
+        radial-gradient(ellipse at 50% 0%, rgba(249,198,205,0.6) 0%, transparent 60%),
+        var(--color-bg);
+    }
+
+    .final-heart {
+      font-size: clamp(4rem, 12vw, 8rem);
+      animation: heartbeat 1.5s ease infinite;
+      display: block;
+      margin-bottom: 1.5rem;
+      filter: drop-shadow(0 0 20px rgba(212,97,110,0.4));
+    }
+
+    .final-title {
+      font-family: var(--font-title);
+      font-size: clamp(2.5rem, 7vw, 5rem);
+      color: var(--color-primary);
+      margin-bottom: 1rem;
+    }
+
+    .final-sub {
+      font-family: var(--font-heading);
+      font-size: clamp(1rem, 3vw, 1.3rem);
+      color: var(--color-text-light);
+      font-style: italic;
+      max-width: 500px;
+      margin-bottom: 3rem;
+    }
+
+    .btn-love {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      background: linear-gradient(135deg, var(--color-primary), #e07080);
+      color: white;
+      border: none;
+      border-radius: 50px;
+      padding: 1rem 2.5rem;
+      font-family: var(--font-heading);
+      font-size: clamp(1rem, 3vw, 1.25rem);
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      cursor: pointer;
+      box-shadow: 0 8px 30px rgba(212,97,110,0.35);
+      transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.3s ease;
+      position: relative;
+      overflow: hidden;
+      text-decoration: none;
+    }
+
+    .btn-love::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, var(--color-secondary), #d4a840);
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+
+    .btn-love:hover { transform: translateY(-4px) scale(1.05); box-shadow: 0 16px 50px rgba(212,97,110,0.45); }
+    .btn-love:hover::before { opacity: 1; }
+    .btn-love span { position: relative; z-index: 1; }
+
+    /* ============================================================
+       FOOTER
+    ============================================================ */
+    footer {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+      padding: 2rem 1rem;
+      background: var(--color-primary);
+      color: rgba(255,255,255,0.8);
+      font-size: 0.85rem;
+      font-family: var(--font-body);
+    }
+
+    footer strong { color: white; font-family: var(--font-title); font-size: 1.2rem; }
+
+    /* ============================================================
+       EDIT PANEL FLOTANTE
+    ============================================================ */
+    .edit-fab {
+      position: fixed;
+      bottom: 2rem;
+      right: 1.5rem;
+      z-index: 900;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 0.5rem;
+    }
+
+    .edit-toggle {
+      width: 52px; height: 52px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--color-primary), var(--color-secondary));
+      border: none;
+      color: white;
+      font-size: 1.4rem;
+      cursor: pointer;
+      box-shadow: 0 4px 20px rgba(212,97,110,0.4);
+      transition: transform 0.3s ease;
+      display: flex; align-items: center; justify-content: center;
+    }
+
+    .edit-toggle:hover { transform: scale(1.1) rotate(15deg); }
+
+    .edit-panel {
+      display: none;
+      background: rgba(255,255,255,0.97);
+      backdrop-filter: blur(20px);
+      border: 1px solid var(--color-accent);
+      border-radius: 20px;
+      padding: 1.5rem;
+      width: min(340px, 90vw);
+      box-shadow: 0 20px 60px rgba(0,0,0,0.15);
+      max-height: 75vh;
+      overflow-y: auto;
+    }
+
+    .edit-panel.open { display: block; animation: fadeUp 0.3s ease; }
+
+    .edit-panel h3 {
+      font-family: var(--font-heading);
+      color: var(--color-primary);
+      font-size: 1.1rem;
+      margin-bottom: 1.2rem;
+      display: flex; align-items: center; gap: 0.5rem;
+    }
+
+    .edit-group { margin-bottom: 1rem; }
+    .edit-group label {
+      display: block;
+      font-size: 0.75rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--color-text-light);
+      margin-bottom: 0.35rem;
+    }
+
+    .edit-group input[type="text"],
+    .edit-group input[type="color"],
+    .edit-group textarea,
+    .edit-group select {
+      width: 100%;
+      border: 1px solid var(--color-accent);
+      border-radius: 10px;
+      padding: 0.5rem 0.75rem;
+      font-family: var(--font-body);
+      font-size: 0.9rem;
+      color: var(--color-text);
+      background: var(--color-bg);
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .edit-group input[type="color"] {
+      height: 40px;
+      padding: 2px 4px;
+      cursor: pointer;
+    }
+
+    .edit-group input:focus,
+    .edit-group textarea:focus,
+    .edit-group select:focus {
+      border-color: var(--color-primary);
+    }
+
+    .edit-group textarea { resize: vertical; min-height: 80px; line-height: 1.5; }
+
+    .color-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.5rem;
+    }
+
+    .edit-section-divider {
+      font-family: var(--font-heading);
+      font-size: 0.8rem;
+      color: var(--color-secondary);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin: 1.2rem 0 0.8rem;
+      padding-bottom: 0.4rem;
+      border-bottom: 1px solid var(--color-accent);
+    }
+
+    /* ============================================================
+       PANEL DE FOTOS
+    ============================================================ */
+    .photo-upload-area {
+      border: 2px dashed var(--color-accent);
+      border-radius: 12px;
+      padding: 1.2rem;
+      text-align: center;
+      cursor: pointer;
+      transition: border-color 0.2s, background 0.2s;
+    }
+
+    .photo-upload-area:hover {
+      border-color: var(--color-primary);
+      background: var(--color-soft);
+    }
+
+    .photo-upload-area input { display: none; }
+    .photo-upload-area p { font-size: 0.85rem; color: var(--color-text-light); margin-top: 0.4rem; }
+
+    .photo-thumbs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.4rem;
+      margin-top: 0.75rem;
+    }
+
+    .photo-thumb {
+      position: relative;
+      aspect-ratio: 1;
+      border-radius: 8px;
+      overflow: hidden;
+    }
+
+    .photo-thumb img { width: 100%; height: 100%; object-fit: cover; }
+
+    .photo-thumb .remove-photo {
+      position: absolute;
+      top: 2px; right: 2px;
+      background: rgba(0,0,0,0.6);
+      border: none;
+      border-radius: 50%;
+      width: 20px; height: 20px;
+      color: white;
+      font-size: 0.7rem;
+      cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+    }
+
+    /* ============================================================
+       ANIMACIONES
+    ============================================================ */
+    @keyframes fadeDown {
+      from { opacity: 0; transform: translateY(-20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to   { opacity: 1; }
+    }
+
+    @keyframes bounce {
+      0%, 100% { transform: translateX(-50%) translateY(0); }
+      50%       { transform: translateX(-50%) translateY(8px); }
+    }
+
+    @keyframes heartbeat {
+      0%, 100% { transform: scale(1); }
+      15%       { transform: scale(1.18); }
+      30%       { transform: scale(1); }
+      45%       { transform: scale(1.1); }
+      60%       { transform: scale(1); }
+    }
+
+    /* Aparición al hacer scroll */
+    .reveal {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ============================================================
+       RESPONSIVE — MÓVIL
+    ============================================================ */
+    @media (max-width: 700px) {
+      :root {
+        --gallery-columns: 2;
+      }
+
+      .gallery-item:nth-child(2),
+      .gallery-item:nth-child(5) { margin-top: 0; }
+
+      .gallery-item:nth-child(3) { display: none; }
+    }
+
+    @media (max-width: 480px) {
+      :root {
+        --gallery-columns: 1;
+      }
+
+      .gallery-item:nth-child(3) { display: block; }
+      .gallery-item { aspect-ratio: 16/10; }
+
+      .counter-item { min-width: 100px; padding: 1.2rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Partículas de corazones -->
+  <canvas id="hearts-canvas" aria-hidden="true"></canvas>
+
+  <!-- ===================== HERO ===================== -->
+  <section class="hero" id="hero">
+    <span class="hero-badge" id="heroBadge">✨ Con todo mi amor ✨</span>
+    <h1 class="hero-title" id="heroTitle">Feliz 6 meses mi amor</h1>
+    <p class="hero-subtitle" id="heroSubtitle">& Feliz Cumpleaños mi vida</p>
+    <div class="hero-divider"></div>
+    <p class="hero-date" id="heroDate">Julio 2026 — Para siempre</p>
+
+    <div class="scroll-hint" aria-label="Desplázate hacia abajo">
+      <span id="scrollHintText">Descubre más</span>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M6 9l6 6 6-6"/>
+      </svg>
+    </div>
+  </section>
+
+  <!-- ===================== MENSAJE ROMÁNTICO ===================== -->
+  <section class="message-section reveal" id="messageSection">
+    <p class="section-label" id="msgLabel">Una carta para ti</p>
+    <h2 class="section-title" id="msgTitle">Te amo con todo</h2>
+    <div class="message-card">
+      <!-- ✏️ Edita el mensaje aquí -->
+      <p class="message-text" id="msgText">
+        Desde el primer día que estuviste a mi lado, algo en mí cambió para siempre.
+        No existe palabras suficientes para describir lo que me haces sentir, pero lo intentaré:
+        eres <em>mi calma en el caos</em>, mi risa más sincera, mi lugar favorito en el mundo.
+        <br><br>
+        Gracias por cada abrazo que sanó mis días difíciles, por cada sonrisa que iluminó los oscuros.
+        Hoy, en este día tan especial —nuestro aniversario y tu cumpleaños—
+        quiero que sepas que eres el mejor regalo que la vida me ha dado.
+        <br><br>
+        Que este año que inicia para ti esté lleno de todo lo hermoso que mereces.
+        Prometo estar aquí, <em>siempre</em>.
+      </p>
+      <p class="message-signature" id="msgSignature">Con todo mi amor ❤️</p>
+    </div>
+  </section>
+
+  <!-- ===================== CONTADOR ===================== -->
+  <section class="counter-section reveal" id="counterSection">
+    <h2 class="section-title" id="counterTitle">Nuestro tiempo juntos</h2>
+    <div class="counter-grid">
+      <div class="counter-item">
+        <span class="counter-number" id="cnt-days">0</span>
+        <span class="counter-label" id="lbl-days">Días</span>
+      </div>
+      <div class="counter-item">
+        <span class="counter-number" id="cnt-hours">0</span>
+        <span class="counter-label" id="lbl-hours">Horas</span>
+      </div>
+      <div class="counter-item">
+        <span class="counter-number" id="cnt-minutes">0</span>
+        <span class="counter-label" id="lbl-minutes">Minutos</span>
+      </div>
+      <div class="counter-item">
+        <span class="counter-number" id="cnt-seconds">0</span>
+        <span class="counter-label" id="lbl-seconds">Segundos</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== GALERÍA ===================== -->
+  <section class="gallery-section reveal" id="gallerySection">
+    <p class="section-label" id="galleryLabel">Nuestros momentos</p>
+    <h2 class="section-title" id="galleryTitle">Nuestra historia en fotos</h2>
+    <div class="gallery-grid" id="galleryGrid">
+      <div class="gallery-item" onclick="openLightbox(this)">
+        <img src="foto1.png" alt="Momento especial 1" loading="lazy" />
+        <div class="gallery-overlay">
+          <span class="gallery-caption" id="cap1">Nuestro primer encuentro ✨</span>
+        </div>
+      </div>
+      <div class="gallery-item" onclick="openLightbox(this)">
+        <img src="foto2.png" alt="Momento especial 2" loading="lazy" />
+        <div class="gallery-overlay">
+          <span class="gallery-caption" id="cap2">Juntos en cada paso 🌸</span>
+        </div>
+      </div>
+      <div class="gallery-item" onclick="openLightbox(this)">
+        <img src="foto3.png" alt="Momento especial 3" loading="lazy" />
+        <div class="gallery-overlay">
+          <span class="gallery-caption" id="cap3">Nuestra noche perfecta 🕯️</span>
+        </div>
+      </div>
+      <div class="gallery-item" onclick="openLightbox(this)">
+        <img src="foto4.png" alt="Momento especial 4" loading="lazy" />
+        <div class="gallery-overlay">
+          <span class="gallery-caption" id="cap4">Bajo los cerezos 🌷</span>
+        </div>
+      </div>
+      <div class="gallery-item" onclick="openLightbox(this)">
+        <img src="foto5.png" alt="Momento especial 5" loading="lazy" />
+        <div class="gallery-overlay">
+          <span class="gallery-caption" id="cap5">Mirando las estrellas ⭐</span>
+        </div>
+      </div>
+      <div class="gallery-item" onclick="openLightbox(this)">
+        <img src="foto6.png" alt="Momento especial 6" loading="lazy" />
+        <div class="gallery-overlay">
+          <span class="gallery-caption" id="cap6">Celebrando juntos 🎂</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Lightbox -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Imagen ampliada">
+    <button class="lightbox-close" onclick="closeLightbox()" aria-label="Cerrar">✕</button>
+    <img id="lightboxImg" src="" alt="Foto ampliada" />
+  </div>
+
+  <!-- ===================== RAZONES ===================== -->
+  <section class="reasons-section reveal" id="reasonsSection">
+    <p class="section-label" id="reasonsLabel">¿Por qué te amo?</p>
+    <h2 class="section-title" id="reasonsTitle">Mil razones y más</h2>
+    <div class="reasons-grid" id="reasonsGrid">
+      <div class="reason-card">
+        <span class="reason-emoji" id="r1e">😄</span>
+        <h3 class="reason-title" id="r1t">Tu sonrisa</h3>
+        <p class="reason-text" id="r1d">Porque con ella iluminas cualquier lugar oscuro y haces que todo valga la pena.</p>
+      </div>
+      <div class="reason-card">
+        <span class="reason-emoji" id="r2e">🤝</span>
+        <h3 class="reason-title" id="r2t">Tu lealtad</h3>
+        <p class="reason-text" id="r2d">Siempre estás ahí, sin importar el momento. Tu constancia me da la fuerza para seguir.</p>
+      </div>
+      <div class="reason-card">
+        <span class="reason-emoji" id="r3e">💬</span>
+        <h3 class="reason-title" id="r3t">Tus palabras</h3>
+        <p class="reason-text" id="r3d">Tienes la magia de decir exactamente lo que necesito escuchar en el momento justo.</p>
+      </div>
+      <div class="reason-card">
+        <span class="reason-emoji" id="r4e">🌟</span>
+        <h3 class="reason-title" id="r4t">Tu luz</h3>
+        <p class="reason-text" id="r4d">Eres brillante, única e irrepetible. El mundo es más bello con tu existencia en él.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== FINAL / CTA ===================== -->
+  <section class="final-section reveal" id="finalSection">
+    <span class="final-heart" id="finalHeart" role="img" aria-label="Corazón">❤️</span>
+    <h2 class="final-title" id="finalTitle">Para siempre contigo</h2>
+    <p class="final-sub" id="finalSub">Eres mi hogar, mi aventura y mi calma. Te amo hoy y todos los días que vendrán.</p>
+    <button class="btn-love" id="loveBtn" onclick="heartBurst()">
+      <span id="loveBtnText">Siempre juntos ❤️</span>
+    </button>
+  </section>
+
+  <!-- ===================== FOOTER ===================== -->
+  <footer>
+    <span id="footerPrefix">Hecho con</span> <strong id="footerHeart">❤️</strong> <span id="footerMid">para ti —</span> <span id="footerText">Mi amor eterno</span>
+  </footer>
+
+  <!-- ============================================================
+       PANEL EDITOR FLOTANTE
+  ============================================================ -->
+  <div class="edit-fab">
+    <div class="edit-panel" id="editPanel">
+      <h3>✏️ Personalizar página</h3>
+
+      <!-- ═══ HERO ═══ -->
+      <div class="edit-section-divider">🏠 Encabezado (Hero)</div>
+
+      <div class="edit-group">
+        <label>Insignia superior</label>
+        <input type="text" value="✨ Con todo mi amor ✨" oninput="liveEdit('heroBadge', this.value)" />
+      </div>
+      <div class="edit-group">
+        <label>Título principal</label>
+        <input type="text" value="Feliz 6 meses mi amor" oninput="liveEdit('heroTitle', this.value)" />
+      </div>
+      <div class="edit-group">
+        <label>Subtítulo</label>
+        <input type="text" value="& Feliz Cumpleaños mi vida" oninput="liveEdit('heroSubtitle', this.value)" />
+      </div>
+      <div class="edit-group">
+        <label>Fecha / Descripción</label>
+        <input type="text" value="Julio 2026 — Para siempre" oninput="liveEdit('heroDate', this.value)" />
+      </div>
+      <div class="edit-group">
+        <label>Texto "Descubre más"</label>
+        <input type="text" value="Descubre más" oninput="liveEdit('scrollHintText', this.value)" />
+      </div>
+
+      <!-- ═══ MENSAJE ═══ -->
+      <div class="edit-section-divider">💌 Mensaje de amor</div>
+
+      <div class="edit-group">
+        <label>Etiqueta pequeña</label>
+        <input type="text" value="Una carta para ti" oninput="liveEdit('msgLabel', this.value)" />
+      </div>
+      <div class="edit-group">
+        <label>Título del mensaje</label>
+        <input type="text" value="Te amo con todo" oninput="liveEdit('msgTitle', this.value)" />
+      </div>
+      <div class="edit-group">
+        <label>Texto del mensaje</label>
+        <textarea oninput="liveEditHTML('msgText', this.value)" rows="7">Desde el primer día que estuviste a mi lado, algo en mí cambió para siempre.
+        No existe palabras suficientes para describir lo que me haces sentir, pero lo intentaré:
+        eres &lt;em&gt;mi calma en el caos&lt;/em&gt;, mi risa más sincera, mi lugar favorito en el mundo.
+        &lt;br&gt;&lt;br&gt;
+        Gracias por cada abrazo que sanó mis días difíciles, por cada sonrisa que iluminó los oscuros.
+        Hoy, en este día tan especial —nuestro aniversario y tu cumpleaños—
+        quiero que sepas que eres el mejor regalo que la vida me ha dado.
+        &lt;br&gt;&lt;br&gt;
+        Que este año que inicia para ti esté lleno de todo lo hermoso que mereces.
+        Prometo estar aquí, &lt;em&gt;siempre&lt;/em&gt;.</textarea>
+      </div>
+      <div class="edit-group">
+        <label>Firma</label>
+        <input type="text" value="Con todo mi amor ❤️" oninput="liveEdit('msgSignature', this.value)" />
+      </div>
+
+      <!-- ═══ CONTADOR ═══ -->
+      <div class="edit-section-divider">⏱️ Contador</div>
+
+      <div class="edit-group">
+        <label>Título del contador</label>
+        <input type="text" value="Nuestro tiempo juntos" oninput="liveEdit('counterTitle', this.value)" />
+      </div>
+      <div class="edit-group">
+        <label>Fecha de inicio (YYYY-MM-DD)</label>
+        <input type="text" value="2026-01-27" placeholder="2026-01-27" oninput="updateStartDate(this.value)" />
+      </div>
+      <div class="color-row">
+        <div class="edit-group">
+          <label>Etiqueta días</label>
+          <input type="text" value="Días" oninput="liveEdit('lbl-days', this.value)" />
+        </div>
+        <div class="edit-group">
+          <label>Etiqueta horas</label>
+          <input type="text" value="Horas" oninput="liveEdit('lbl-hours', this.value)" />
+        </div>
+        <div class="edit-group">
+          <label>Etiqueta minutos</label>
+          <input type="text" value="Minutos" oninput="liveEdit('lbl-minutes', this.value)" />
+        </div>
+        <div class="edit-group">
+          <label>Etiqueta segundos</label>
+          <input type="text" value="Segundos" oninput="liveEdit('lbl-seconds', this.value)" />
+        </div>
+      </div>
+
+      <!-- ═══ GALERÍA ═══ -->
+      <div class="edit-section-divider">🖼️ Galería</div>
+
+      <div class="edit-group">
+        <label>Etiqueta pequeña</label>
+        <input type="text" value="Nuestros momentos" oninput="liveEdit('galleryLabel', this.value)" />
+      </div>
+      <div class="edit-group">
+        <label>Título galería</label>
+        <input type="text" value="Nuestra historia en fotos" oninput="liveEdit('galleryTitle', this.value)" />
+      </div>
+      <div class="edit-group">
+        <label>Caption foto 1</label>
+        <input type="text" value="Nuestro primer encuentro ✨" oninput="liveEdit('cap1', this.value)" />
+      </div>
+      <div class="edit-group">
+        <label>Caption foto 2</label>
+        <input type="text" value="Juntos en cada paso 🌸" oninput="liveEdit('cap2', this.value)" />
+      </div>
+      <div class="edit-group">
+        <label>Caption foto 3</label>
+        <input type="text" value="Nuestra noche perfecta 🕯️" oninput="liveEdit('cap3', this.value)" />
+      </div>
+      <div class="edit-group">
+        <label>Caption foto 4</label>
+        <input type="text" value="Bajo los cerezos 🌷" oninput="liveEdit('cap4', this.value)" />
+      </div>
+      <div class="edit-group">
+        <label>Caption foto 5</label>
+        <input type="text" value="Mirando las estrellas ⭐" oninput="liveEdit('cap5', this.value)" />
+      </div>
+      <div class="edit-group">
+        <label>Caption foto 6</label>
+        <input type="text" value="Celebrando juntos 🎂" oninput="liveEdit('cap6', this.value)" />
+      </div>
+      <div class="edit-group">
+        <label>📷 Subir tus fotos</label>
+        <div class="photo-upload-area" onclick="document.getElementById('photoInput').click()">
+          <span>📷</span>
+          <input type="file" id="photoInput" accept="image/*" multiple onchange="handlePhotos(event)" />
+          <p>Toca para elegir fotos</p>
+        </div>
+        <div class="photo-thumbs" id="photoThumbs"></div>
+      </div>
+
+      <!-- ═══ RAZONES ═══ -->
+      <div class="edit-section-divider">💕 Razones para amarte</div>
+
+      <div class="edit-group">
+        <label>Etiqueta pequeña</label>
+        <input type="text" value="¿Por qué te amo?" oninput="liveEdit('reasonsLabel', this.value)" />
+      </div>
+      <div class="edit-group">
+        <label>Título sección</label>
+        <input type="text" value="Mil razones y más" oninput="liveEdit('reasonsTitle', this.value)" />
+      </div>
+
+      <div class="color-row">
+        <div class="edit-group">
+          <label>Emoji tarjeta 1</label>
+          <input type="text" value="😄" oninput="liveEdit('r1e', this.value)" />
+        </div>
+        <div class="edit-group">
+          <label>Emoji tarjeta 2</label>
+          <input type="text" value="🤝" oninput="liveEdit('r2e', this.value)" />
+        </div>
+        <div class="edit-group">
+          <label>Emoji tarjeta 3</label>
+          <input type="text" value="💬" oninput="liveEdit('r3e', this.value)" />
+        </div>
+        <div class="edit-group">
+          <label>Emoji tarjeta 4</label>
+          <input type="text" value="🌟" oninput="liveEdit('r4e', this.value)" />
+        </div>
+      </div>
+
+      <div class="edit-group">
+        <label>Título razón 1</label>
+        <input type="text" value="Tu sonrisa" oninput="liveEdit('r1t', this.value)" />
+      </div>
+      <div class="edit-group">
+        <label>Descripción razón 1</label>
+        <textarea oninput="liveEdit('r1d', this.value)" rows="2">Porque con ella iluminas cualquier lugar oscuro y haces que todo valga la pena.</textarea>
+      </div>
+      <div class="edit-group">
+        <label>Título razón 2</label>
+        <input type="text" value="Tu lealtad" oninput="liveEdit('r2t', this.value)" />
+      </div>
+      <div class="edit-group">
+        <label>Descripción razón 2</label>
+        <textarea oninput="liveEdit('r2d', this.value)" rows="2">Siempre estás ahí, sin importar el momento. Tu constancia me da la fuerza para seguir.</textarea>
+      </div>
+      <div class="edit-group">
+        <label>Título razón 3</label>
+        <input type="text" value="Tus palabras" oninput="liveEdit('r3t', this.value)" />
+      </div>
+      <div class="edit-group">
+        <label>Descripción razón 3</label>
+        <textarea oninput="liveEdit('r3d', this.value)" rows="2">Tienes la magia de decir exactamente lo que necesito escuchar en el momento justo.</textarea>
+      </div>
+      <div class="edit-group">
+        <label>Título razón 4</label>
+        <input type="text" value="Tu luz" oninput="liveEdit('r4t', this.value)" />
+      </div>
+      <div class="edit-group">
+        <label>Descripción razón 4</label>
+        <textarea oninput="liveEdit('r4d', this.value)" rows="2">Eres brillante, única e irrepetible. El mundo es más bello con tu existencia en él.</textarea>
+      </div>
+
+      <!-- ═══ SECCIÓN FINAL ═══ -->
+      <div class="edit-section-divider">🎯 Sección final</div>
+
+      <div class="edit-group">
+        <label>Emoji corazón</label>
+        <input type="text" value="❤️" oninput="liveEdit('finalHeart', this.value)" />
+      </div>
+      <div class="edit-group">
+        <label>Título final</label>
+        <input type="text" value="Para siempre contigo" oninput="liveEdit('finalTitle', this.value)" />
+      </div>
+      <div class="edit-group">
+        <label>Subtítulo final</label>
+        <textarea oninput="liveEdit('finalSub', this.value)" rows="2">Eres mi hogar, mi aventura y mi calma. Te amo hoy y todos los días que vendrán.</textarea>
+      </div>
+      <div class="edit-group">
+        <label>Texto del botón</label>
+        <input type="text" value="Siempre juntos ❤️" oninput="liveEdit('loveBtnText', this.value)" />
+      </div>
+
+      <!-- ═══ COLORES ═══ -->
+      <div class="edit-section-divider">🎨 Colores</div>
+
+      <div class="color-row">
+        <div class="edit-group">
+          <label>Rosa principal</label>
+          <input type="color" value="#d4616e" oninput="changeColor('--color-primary', this.value)" />
+        </div>
+        <div class="edit-group">
+          <label>Dorado</label>
+          <input type="color" value="#c49a3c" oninput="changeColor('--color-secondary', this.value)" />
+        </div>
+        <div class="edit-group">
+          <label>Fondo</label>
+          <input type="color" value="#fff8f8" oninput="changeColor('--color-bg', this.value)" />
+        </div>
+        <div class="edit-group">
+          <label>Acento</label>
+          <input type="color" value="#f9c6cd" oninput="changeColor('--color-accent', this.value)" />
+        </div>
+        <div class="edit-group">
+          <label>Texto oscuro</label>
+          <input type="color" value="#4a2c2c" oninput="changeColor('--color-text', this.value)" />
+        </div>
+        <div class="edit-group">
+          <label>Texto suave</label>
+          <input type="color" value="#7a5c5c" oninput="changeColor('--color-text-light', this.value)" />
+        </div>
+      </div>
+
+      <!-- ═══ TIPOGRAFÍA ═══ -->
+      <div class="edit-section-divider">🔤 Tipografía</div>
+
+      <div class="edit-group">
+        <label>Fuente títulos cursivos</label>
+        <select onchange="changeFont('--font-title', this.value)">
+          <option value="'Great Vibes', cursive" selected>Great Vibes</option>
+          <option value="'Dancing Script', cursive">Dancing Script</option>
+          <option value="'Pacifico', cursive">Pacifico</option>
+          <option value="'Sacramento', cursive">Sacramento</option>
+          <option value="'Cormorant Garamond', serif">Cormorant Garamond</option>
+        </select>
+      </div>
+      <div class="edit-group">
+        <label>Fuente subtítulos</label>
+        <select onchange="changeFont('--font-heading', this.value)">
+          <option value="'Cormorant Garamond', serif" selected>Cormorant Garamond</option>
+          <option value="'Playfair Display', serif">Playfair Display</option>
+          <option value="'Lora', serif">Lora</option>
+          <option value="'Merriweather', serif">Merriweather</option>
+        </select>
+      </div>
+
+      <!-- ═══ PIE DE PÁGINA ═══ -->
+      <div class="edit-section-divider">🔗 Pie de página</div>
+
+      <div class="edit-group">
+        <label>Texto izquierdo</label>
+        <input type="text" value="Hecho con" oninput="liveEdit('footerPrefix', this.value)" />
+      </div>
+      <div class="edit-group">
+        <label>Emoji corazón footer</label>
+        <input type="text" value="❤️" oninput="liveEdit('footerHeart', this.value)" />
+      </div>
+      <div class="edit-group">
+        <label>Texto del medio</label>
+        <input type="text" value="para ti —" oninput="liveEdit('footerMid', this.value)" />
+      </div>
+      <div class="edit-group">
+        <label>Texto final</label>
+        <input type="text" value="Mi amor eterno" oninput="liveEdit('footerText', this.value)" />
+      </div>
+    </div>
+
+    <button class="edit-toggle" id="editToggle" onclick="toggleEdit()" aria-label="Abrir editor" title="Personalizar página">
+      ✏️
+    </button>
+  </div>
+
+  <!-- ============================================================
+       JAVASCRIPT
+  ============================================================ -->
+  <script>
+    /* ---------- Partículas de corazones ---------- */
+    const canvas = document.getElementById('hearts-canvas');
+    const ctx = canvas.getContext('2d');
+    let hearts = [];
+
+    function resize() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+
+    window.addEventListener('resize', resize);
+    resize();
+
+    function randomHeart() {
+      return {
+        x: Math.random() * canvas.width,
+        y: canvas.height + 20,
+        size: Math.random() * 14 + 8,
+        speedY: Math.random() * 1.2 + 0.4,
+        speedX: (Math.random() - 0.5) * 0.6,
+        opacity: Math.random() * 0.5 + 0.2,
+        rotation: Math.random() * Math.PI * 2,
+        rotSpeed: (Math.random() - 0.5) * 0.04,
+        color: ['#d4616e','#e07080','#f9c6cd','#c49a3c','#f7d99b'][Math.floor(Math.random() * 5)]
+      };
+    }
+
+    function drawHeart(h) {
+      ctx.save();
+      ctx.translate(h.x, h.y);
+      ctx.rotate(h.rotation);
+      ctx.globalAlpha = h.opacity;
+      ctx.fillStyle = h.color;
+      ctx.beginPath();
+      const s = h.size;
+      ctx.moveTo(0, -s * 0.3);
+      ctx.bezierCurveTo( s * 0.5, -s * 0.9,  s * 1.1,  s * 0.1,  0,  s * 0.7);
+      ctx.bezierCurveTo(-s * 1.1,  s * 0.1, -s * 0.5, -s * 0.9,  0, -s * 0.3);
+      ctx.fill();
+      ctx.restore();
+    }
+
+    let lastSpawn = 0;
+
+    function animateHearts(ts) {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      if (ts - lastSpawn > 600) {
+        hearts.push(randomHeart());
+        lastSpawn = ts;
+      }
+      hearts = hearts.filter(h => h.y > -50);
+      hearts.forEach(h => {
+        h.y -= h.speedY;
+        h.x += h.speedX;
+        h.rotation += h.rotSpeed;
+        drawHeart(h);
+      });
+      requestAnimationFrame(animateHearts);
+    }
+
+    requestAnimationFrame(animateHearts);
+
+    /* ---------- Contador de tiempo ---------- */
+    // ✏️ Cambia esta fecha a la de inicio de la relación
+    let startDate = new Date('2026-01-27T00:00:00');
+
+    function updateStartDate(val) {
+      const d = new Date(val + 'T00:00:00');
+      if (!isNaN(d)) startDate = d;
+    }
+
+    function updateCounter() {
+      const now = new Date();
+      const diff = Math.max(0, now - startDate);
+      const days    = Math.floor(diff / 86400000);
+      const hours   = Math.floor((diff % 86400000) / 3600000);
+      const minutes = Math.floor((diff % 3600000)  / 60000);
+      const seconds = Math.floor((diff % 60000)    / 1000);
+      document.getElementById('cnt-days').textContent    = days;
+      document.getElementById('cnt-hours').textContent   = hours;
+      document.getElementById('cnt-minutes').textContent = minutes;
+      document.getElementById('cnt-seconds').textContent = seconds;
+    }
+
+    updateCounter();
+    setInterval(updateCounter, 1000);
+
+    /* ---------- Scroll reveal ---------- */
+    const reveals = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.classList.add('visible');
+          observer.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.1 });
+
+    reveals.forEach(el => observer.observe(el));
+
+    /* ---------- Lightbox ---------- */
+    function openLightbox(item) {
+      const img = item.querySelector('img');
+      document.getElementById('lightboxImg').src = img.src;
+      document.getElementById('lightbox').classList.add('active');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeLightbox() {
+      document.getElementById('lightbox').classList.remove('active');
+      document.body.style.overflow = '';
+    }
+
+    document.getElementById('lightbox').addEventListener('click', function(e) {
+      if (e.target === this) closeLightbox();
+    });
+
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') closeLightbox();
+    });
+
+    /* ---------- Panel editor ---------- */
+    let editOpen = false;
+
+    function toggleEdit() {
+      editOpen = !editOpen;
+      const panel = document.getElementById('editPanel');
+      const toggle = document.getElementById('editToggle');
+      panel.classList.toggle('open', editOpen);
+      toggle.textContent = editOpen ? '✕' : '✏️';
+    }
+
+    function liveEdit(id, val) {
+      const el = document.getElementById(id);
+      if (el) el.textContent = val;
+    }
+
+    function liveEditHTML(id, val) {
+      const el = document.getElementById(id);
+      if (el) el.innerHTML = val;
+    }
+
+    function changeColor(prop, val) {
+      document.documentElement.style.setProperty(prop, val);
+    }
+
+    function changeFont(prop, val) {
+      document.documentElement.style.setProperty(prop, val);
+      // Cargar fuente dinámica si viene de Google Fonts
+      const fontName = val.replace(/['"]/g, '').split(',')[0].trim();
+      const link = document.createElement('link');
+      link.rel = 'stylesheet';
+      link.href = `https://fonts.googleapis.com/css2?family=${encodeURIComponent(fontName)}&display=swap`;
+      document.head.appendChild(link);
+    }
+
+    /* ---------- Subir fotos ---------- */
+    let userPhotos = [];
+
+    function handlePhotos(event) {
+      const files = Array.from(event.target.files);
+      files.forEach(file => {
+        const reader = new FileReader();
+        reader.onload = function(e) {
+          userPhotos.push(e.target.result);
+          renderGallery();
+          renderThumbs();
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    function renderGallery() {
+      const items = document.querySelectorAll('#galleryGrid .gallery-item');
+      items.forEach((item, i) => {
+        if (userPhotos[i]) {
+          item.querySelector('img').src = userPhotos[i];
+        }
+      });
+    }
+
+    function renderThumbs() {
+      const container = document.getElementById('photoThumbs');
+      container.innerHTML = '';
+      userPhotos.forEach((src, i) => {
+        const div = document.createElement('div');
+        div.className = 'photo-thumb';
+        div.innerHTML = `
+          <img src="${src}" alt="Foto ${i+1}" />
+          <button class="remove-photo" onclick="removePhoto(${i})" aria-label="Eliminar foto">✕</button>
+        `;
+        container.appendChild(div);
+      });
+    }
+
+    function removePhoto(index) {
+      userPhotos.splice(index, 1);
+
+      // Restaurar imagen original si no hay reemplazo
+      const defaults = ['foto1.png','foto2.png','foto3.png','foto4.png','foto5.png','foto6.png'];
+      const items = document.querySelectorAll('#galleryGrid .gallery-item img');
+      items.forEach((img, i) => {
+        img.src = userPhotos[i] || defaults[i];
+      });
+
+      renderThumbs();
+    }
+
+    /* ---------- Explosión de corazones al pulsar botón ---------- */
+    function heartBurst() {
+      for (let i = 0; i < 15; i++) {
+        const h = randomHeart();
+        h.x = window.innerWidth / 2 + (Math.random() - 0.5) * 200;
+        h.y = window.innerHeight * 0.7;
+        h.speedY = Math.random() * 3 + 2;
+        h.speedX = (Math.random() - 0.5) * 3;
+        h.size   = Math.random() * 20 + 12;
+        h.opacity = 0.9;
+        hearts.push(h);
+      }
+    }
+  </script>
+</body>
+</html>
